@@ -351,6 +351,6 @@ createServer(async (request, response) => {
     if (!response.headersSent) reply(response, 500, { message: 'Something went wrong. Please try again.' });
     else response.end();
   }
-}).listen(Number(process.env.PORT || 3000), process.env.HOST || '127.0.0.1', () => {
-  console.log(`CertPath listening at http://${process.env.HOST || '127.0.0.1'}:${process.env.PORT || 3000}`);
+}).listen(Number(process.env.PORT || 3000), process.env.HOST || '0.0.0.0', () => {
+  console.log(`CertPath listening at http://${process.env.HOST || '0.0.0.0'}:${process.env.PORT || 3000}`);
 });
