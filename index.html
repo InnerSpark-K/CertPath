@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find online certifications in the CertPath community directory.">
+  <title>CertPath — Find your next certification</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">✓</span>CertPath<span class="brand-dot">.</span></a>
+      <div class="header-actions">
+        <button class="button secondary" id="open-auth" type="button">Sign in</button>
+        <button class="button secondary" id="open-dashboard" type="button" hidden>My certifications</button>
+        <button class="button secondary" id="signout" type="button" hidden>Sign out</button>
+        <button class="button primary share" id="open-share" type="button"><span aria-hidden="true">＋</span> Share a certification</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="headline">
+      <div class="hero-copy">
+        <h1 id="headline">Find your next<br><em>certification</em></h1>
+        <p>Explore free and paid credentials, discover skills worth learning, and go straight to the official provider.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-wide"></div><div class="orbit"></div>
+        <div class="paper paper-back"></div>
+        <div class="paper paper-front"><i></i><b></b><b></b><span class="seal">✓</span></div>
+        <span class="spark spark-top">✦</span><span class="spark spark-bottom">✧</span>
+      </div>
+    </section>
+    <p class="notice notice-error" id="account-notice" role="status" hidden></p>
+    <section class="dashboard" id="dashboard" aria-labelledby="dashboard-title" hidden>
+      <div class="dashboard-heading">
+        <div><h2 id="dashboard-title">My certifications</h2><p id="dashboard-account"></p></div>
+      </div>
+      <p class="notice" id="dashboard-message" role="status" hidden></p>
+      <div class="dashboard-sections">
+        <section aria-labelledby="saved-title">
+          <h3 id="saved-title">Saved for later</h3>
+          <div class="personal-list" id="saved-list"></div>
+          <p class="personal-empty" id="saved-empty" hidden>No saved certifications yet. Save a directory listing to keep it here.</p>
+        </section>
+        <section aria-labelledby="earned-title">
+          <h3 id="earned-title">Earned</h3>
+          <div class="personal-list" id="earned-list"></div>
+          <p class="personal-empty" id="earned-empty" hidden>Certifications you mark as earned will appear here. Earned status is self-reported.</p>
+        </section>
+      </div>
+    </section>
+    <section class="directory" aria-labelledby="directory-title">
+      <h2 id="directory-title">Certification directory</h2>
+      <div class="filters">
+        <label class="search-field"><span class="sr-only">Search certifications</span><span class="search-icon" aria-hidden="true"></span><input id="search" type="search" placeholder="Search by title, provider, or keyword"></label>
+        <label><span class="sr-only">Filter by topic</span><select id="topic"><option value="">All topics</option></select></label>
+        <label><span class="sr-only">Filter by cost</span><select id="cost"><option value="">All costs</option><option>Free</option><option>Paid</option></select></label>
+      </div>
+      <div class="result-bar"><p id="count" role="status">Loading certifications…</p><span id="sort-label" hidden>Newest first</span></div>
+      <p id="published" class="notice" role="status" hidden></p>
+      <div id="cards" class="cards"></div>
+      <div class="empty" id="empty" hidden>
+        <h3 id="empty-title"></h3><p id="empty-copy"></p><button class="button secondary" id="reset"></button>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="/">CertPath<span class="brand-dot">.</span></a><span>A community directory for learners.</span></div></footer>
+  <dialog id="share-dialog" aria-labelledby="share-title">
+    <div class="modal-head"><h2 id="share-title">Share a certification</h2><button id="close-share" type="button" class="close" aria-label="Close">×</button></div>
+    <p class="modal-intro">Help other students find a credential worth earning. All fields are required.</p>
+    <form id="submission" novalidate>
+      <label>Certification title<input name="title" required maxlength="120" autofocus aria-describedby="title-error"><small class="error" id="title-error"></small></label>
+      <label>Provider or learning platform<input name="provider" required maxlength="100" aria-describedby="provider-error"><small class="error" id="provider-error"></small></label>
+      <div class="form-row">
+        <label>Topic<select name="topic" required aria-describedby="topic-error"><option value="">Choose topic</option></select><small class="error" id="topic-error"></small></label>
+        <label>Credential cost<select name="cost" required aria-describedby="cost-hint cost-error"><option value="">Choose cost</option><option>Free</option><option>Paid</option></select><small class="error" id="cost-error"></small></label>
+      </div>
+      <p class="hint" id="cost-hint">Choose Paid if earning the credential requires payment. If the course is free, explain the certificate or exam fee below.</p>
+      <label>Official provider URL<input name="url" type="url" required maxlength="2048" placeholder="https://" aria-describedby="url-error"><small class="error" id="url-error"></small></label>
+      <label>What will learners gain?<textarea name="description" required maxlength="400" rows="3" aria-describedby="description-error"></textarea><small class="error" id="description-error"></small></label>
+      <p id="form-error" class="error" role="alert" hidden></p>
+      <button class="button primary" id="publish" type="submit">Publish listing <span aria-hidden="true">↗</span></button>
+    </form>
+  </dialog>
+  <dialog id="auth-dialog" aria-labelledby="auth-title">
+    <div class="modal-head"><h2 id="auth-title">Sign in</h2><button id="close-auth" type="button" class="close" aria-label="Close">×</button></div>
+    <p class="modal-intro" id="auth-intro">Sign in to save certifications and track your progress.</p>
+    <form id="account-form" novalidate>
+      <label>Email address<input name="email" type="email" required maxlength="254" autocomplete="email" aria-describedby="email-error"></label>
+      <small class="error" id="email-error"></small>
+      <label>Password<input name="password" type="password" required minlength="12" maxlength="128" autocomplete="current-password" aria-describedby="password-error"></label>
+      <small class="error" id="password-error"></small>
+      <p class="hint" id="password-hint" hidden>Use at least 12 characters. Choose a password you do not use elsewhere.</p>
+      <p id="account-error" class="error" role="alert" hidden></p>
+      <button class="button primary" id="account-submit" type="submit">Sign in</button>
+    </form>
+    <p class="auth-switch"><span id="auth-switch-copy">New to CertPath?</span> <button id="auth-switch" type="button">Create an account</button></p>
+  </dialog>
+</body>
+</html>
